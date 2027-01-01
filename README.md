@@ -1,6 +1,7 @@
 # React + TypeScript + SCSS (Vite)
 
-Scaffolded Vite project using React, TypeScript, SCSS and Yarn.
+- Merlot Technologies - Origin Frontend Take-Home Assignment
+- Author: Vu Tien Dat , Email: lemon17411@gmail.com.
 
 Quick start
 
@@ -21,9 +22,3 @@ Quick start
    ```bash
    yarn build
    ```
-
-Notes
-
-- Uses `vite` + `@vitejs/plugin-react-swc` for fast builds.
-- SCSS is processed by `sass`.
-- Author: Vu Tien Dat ,Email: lemon17411@gmail.com.
