@@ -245,7 +245,6 @@ export default function SavingGoal() {
         }}
       >
         <div className="modal-content">
-          <div className="modal-icon">✓</div>
           <h3>Saving Goal Set Successfully!</h3>
           <p className="modal-desc">Here is the summary of your saving plan:</p>
           <ul className="modal-summary-list">
@@ -270,7 +269,7 @@ export default function SavingGoal() {
           </ul>
           <button
             type="button"
-            className="confirm-btn"
+            className="done-btn"
             onClick={() => setIsModalOpen(false)}
           >
             Done
