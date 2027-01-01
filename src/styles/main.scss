@@ -144,6 +144,7 @@ body {
       font-size: 24px;
       line-height: 120%;
       letter-spacing: 0px;
+      color: #4d6475;
 
       &:focus-visible {
         outline-style: none;
@@ -318,6 +319,7 @@ body {
     }
     @media (max-width: $breakpoint-mobile) {
       margin-bottom: 16px;
+      width: 100%;
     }
   }
 }
@@ -329,9 +331,7 @@ body {
   @media (max-width: $breakpoint-mobile) {
     font-size: 12px;
   }
-  @media (max-width: $breakpoint-mobile) {
-    padding: 8px;
-  }
+
   h3 {
     color: #1b31a8;
     @media (max-width: $breakpoint-mobile) {
