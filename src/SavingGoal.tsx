@@ -21,6 +21,7 @@ const MONTHS = [
 ];
 
 export default function SavingGoal() {
+  // Set the current month as the baseline to restrict selection to future months only
   const currentDate = useMemo(() => new Date(), []);
   const minFutureDate = useMemo(
     () => new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 1),
@@ -31,6 +32,7 @@ export default function SavingGoal() {
   const [reachDate, setReachDate] = useState<Date>(minFutureDate);
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
 
+  // Format numeric string as currency (e.g., 3500.45 -> 3,500.45)
   const formatCurrency = (rawVal: string): string => {
     if (!rawVal) return "";
     const parts = rawVal.split(".");
@@ -38,6 +40,7 @@ export default function SavingGoal() {
     return parts.join(".");
   };
 
+  //Handle Total amount input: allow only numbers and a single decimal point
   const handleAmountChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const input = e.target.value;
     let cleaned = input.replace(/,/g, "").replace(/[^0-9.]/g, "");
@@ -59,11 +62,13 @@ export default function SavingGoal() {
     setAmountDisplay(formatCurrency(cleaned));
   };
 
+  // Parse the formatted display string into a floating-point number for calculations
   const numericAmount = useMemo(() => {
     const parsed = parseFloat(amountDisplay.replace(/,/g, ""));
     return isNaN(parsed) ? 0 : parsed;
   }, [amountDisplay]);
 
+  // Check if navigating to the previous month is allowed (future months only)
   const canGoPrevMonth = useMemo(() => {
     return (
       reachDate.getFullYear() > minFutureDate.getFullYear() ||
@@ -85,6 +90,7 @@ export default function SavingGoal() {
     );
   };
 
+  // Handle Left and Right arrow keys when the "Reach goal by" stepper is focused
   const handleDateKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
     if (e.key === "ArrowLeft") {
       e.preventDefault();
@@ -95,6 +101,7 @@ export default function SavingGoal() {
     }
   };
 
+  // Calculate total months and Monthly Amount
   const totalMonths = useMemo(() => {
     const yearDiff = reachDate.getFullYear() - currentDate.getFullYear();
     const monthDiff = reachDate.getMonth() - currentDate.getMonth();
